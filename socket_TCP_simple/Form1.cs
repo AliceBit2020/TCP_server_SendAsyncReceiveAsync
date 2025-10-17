@@ -128,7 +128,7 @@ namespace socket_TCP_simple
 
 
                     // обслуживание текущего запроса будем выполнять в отдельном потоке
-                    Thread thread = new Thread(new ParameterizedThreadStart(ThreadForReceive)); 
+                    Thread thread = new Thread(new ParameterizedThreadStart(ThreadForReceive)); ////  ThreadForReceiveAsync
                     thread.IsBackground = true;
                     thread.Start(handler);
                 }
@@ -141,6 +141,7 @@ namespace socket_TCP_simple
 
         private void button1_Click(object sender, EventArgs e)
         {
+            ////Task  !!!!!!!!!!!
             Thread thread = new Thread(new ThreadStart(ThreadForAccept));
             thread.IsBackground = true;
             thread.Start();
